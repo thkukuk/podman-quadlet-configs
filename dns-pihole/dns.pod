@@ -8,7 +8,8 @@ Label=app=dns
 Network=dns.network
 PublishPort=53:53/udp
 PublishPort=53:53/tcp
-# Only accessible on the internal network interface of the host
+# The PiHole web interface is only accessible on the internal
+# network interface of the host
 PublishPort=172.17.0.1:7080:80
 PublishPort=172.17.0.1:7443:443
 PodmanArgs=--sysctl=net.ipv4.ip_unprivileged_port_start=0
