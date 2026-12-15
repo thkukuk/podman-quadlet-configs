@@ -1,0 +1,25 @@
+[Unit]
+Description=Wireguard Server Container
+After=local-fs.target
+
+[Container]
+ContainerName=wireguard
+Image=registry.opensuse.org/home/kukuk/container/wireguard:latest
+LogDriver=journald
+AutoUpdate=registry
+AddCapability=NET_ADMIN
+AddCapability=NET_RAW
+AddCapability=SYS_MODULE
+Sysctl=net.ipv4.conf.all.src_valid_mark=1
+Sysctl=net.ipv4.ip_forward=1
+Volume=/srv/wireguard:/etc/wireguard:Z
+# Port for wireguard tunnel
+PublishPort=51820:51820/udp
+EnvironmentFile=/etc/default/container-wireguard
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target default.target
+
