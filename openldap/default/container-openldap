@@ -1,0 +1,17 @@
+# Variables for database
+LDAP_DOMAIN=example.org
+LDAP_ORGANIZATION=ExampleOrg
+# TLS
+LDAP_TLS=1
+LDAP_TLS_CRT=/etc/openldap/certs/fullchain.pem
+LDAP_TLS_KEY=/etc/openldap/certs/privkey.pem
+# Mailserver Setup
+SETUP_FOR_MAILSERVER=1
+# Debug options
+#DEBUG=1
+#SLAPD_LOG_LEVEL=3
+# Locations of the files with the passwords for the admin, config
+# and mail account reader users.
+LDAP_ADMIN_PASSWORD_FILE=/etc/openldap-secrets/LDAP_ADMIN_PASSWORD
+LDAP_CONFIG_PASSWORD_FILE=/etc/openldap-secrets/LDAP_CONFIG_PASSWORD
+MAIL_ACCOUNT_READER_PASSWORD_FILE=/etc/openldap-secrets/MAIL_ACCOUNT_READER_PASSWORD

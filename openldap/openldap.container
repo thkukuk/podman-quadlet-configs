@@ -1,0 +1,26 @@
+[Unit]
+Description=openSUSE OpenLDAP container
+
+[Container]
+ContainerName=openldap
+Pod=openldap.pod
+Image=registry.opensuse.org/opensuse/openldap:latest
+LogDriver=journald
+AutoUpdate=registry
+
+# Volumes
+Volume=/srv/openldap/db:/var/lib/ldap:Z
+Volume=/srv/openldap/slapd.d:/etc/openldap/slapd.d:Z
+Volume=/etc/openldap-secrets:/etc/openldap-secrets:Z
+#Volume=/srv/openldap/certs:/etc/openldap/certs:z
+Volume=/srv/certbot/etc:/etc/openldap/certs:z
+
+# Container environment variables
+EnvironmentFile=/etc/default/container-openldap
+
+[Service]
+ExecStartPre=-/usr/bin/mkdir -p /srv/openldap/db /srv/openldap/slapd.d /etc/openldap-secrets
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

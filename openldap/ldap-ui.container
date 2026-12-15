@@ -1,0 +1,20 @@
+[Unit]
+Description=LDAP UI Web Interface
+After=openldap.service
+Requires=openldap.service
+
+[Container]
+ContainerName=ldap-ui
+Pod=openldap.pod
+Image=docker.io/dnknth/ldap-ui:latest
+AutoUpdate=registry
+LogDriver=journald
+
+# Environment configuration
+EnvironmentFile=/etc/default/container-ldap-ui
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

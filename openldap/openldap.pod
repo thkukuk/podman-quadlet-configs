@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenLDAP and LDAP UI Pod
+After=network-online.target local-fs.target firewalld.service
+Wants=network-online.target
+
+[Pod]
+PodName=openldap-pod
+Network=openldap.network
+
+# OpenLDAP ports
+PublishPort=389:389
+PublishPort=636:636
+
+# Bind ldap-ui to localhost only (recommended since ldap-ui transmits plaintext passwords over HTTP)
+#PublishPort=127.0.0.1:5000:5000
+PublishPort=172.17.0.1:5000:5000
+
+[Install]
+WantedBy=multi-user.target
