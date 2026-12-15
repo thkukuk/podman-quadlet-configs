@@ -21,6 +21,3 @@ EnvironmentFile=/etc/default/container-openldap
 [Service]
 ExecStartPre=-/usr/bin/mkdir -p /srv/openldap/db /srv/openldap/slapd.d /etc/openldap-secrets
 Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target

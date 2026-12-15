@@ -1,4 +1,3 @@
-LDAP_URL=ldap://openldap-pod:389
 BASE_DN=dc=example,dc=org
 BIND_AS_USER=1
 BIND_PATTERN=cn=%s,dc=example,dc=org

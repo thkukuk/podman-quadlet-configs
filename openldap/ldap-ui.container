@@ -11,10 +11,8 @@ AutoUpdate=registry
 LogDriver=journald
 
 # Environment configuration
+Environment=LDAP_URL=ldap://openldap-pod
 EnvironmentFile=/etc/default/container-ldap-ui
 
 [Service]
 Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target

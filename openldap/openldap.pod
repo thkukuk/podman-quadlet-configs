@@ -11,9 +11,8 @@ Network=openldap.network
 PublishPort=389:389
 PublishPort=636:636
 
-# Bind ldap-ui to localhost only (recommended since ldap-ui transmits plaintext passwords over HTTP)
-#PublishPort=127.0.0.1:5000:5000
-PublishPort=172.17.0.1:5000:5000
+# Bind ldap-ui to localhost only
+PublishPort=127.0.0.1:5000:5000
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=multi-user.target default.target
