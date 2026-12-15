@@ -1,0 +1,19 @@
+[Unit]
+Description=BIND Recursive/Authoritative DNS Server
+
+[Container]
+ContainerName=bind
+Pod=dns.pod
+Image=registry.opensuse.org/opensuse/bind:latest
+LogDriver=journald
+AutoUpdate=registry
+
+Volume=/srv/bind/etc/named.conf:/etc/named.conf:Z
+Volume=/srv/bind/etc/named.d:/etc/named.d:Z
+Volume=/srv/bind/lib:/var/lib/named:Z
+
+# Disable health check from bind container
+HealthCmd=none
+
+[Service]
+Restart=on-failure

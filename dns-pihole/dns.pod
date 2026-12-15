@@ -1,0 +1,17 @@
+[Unit]
+Description=DNS Pod (Pi-hole and BIND)
+
+[Pod]
+PodName=dns
+HostName=dns
+Label=app=dns
+Network=dns.network
+PublishPort=53:53/udp
+PublishPort=53:53/tcp
+#PublishPort=172.17.0.1:8080:80
+PublishPort=80:80
+PublishPort=443:443
+PodmanArgs=--sysctl=net.ipv4.ip_unprivileged_port_start=0
+
+[Install]
+WantedBy=multi-user.target default.target

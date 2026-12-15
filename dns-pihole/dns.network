@@ -1,0 +1,12 @@
+[Unit]
+Description=Dual-Stack DNS Network
+
+[Network]
+NetworkName=dns-net
+Driver=bridge
+DisableDNS=true
+IPv6=true
+Subnet=10.89.53.0/24
+Gateway=10.89.53.1
+Subnet=fd53:d053::/64
+Gateway=fd53:d053::1

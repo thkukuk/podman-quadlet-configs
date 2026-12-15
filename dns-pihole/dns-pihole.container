@@ -1,0 +1,30 @@
+[Unit]
+Description=Pi-hole DNS Sinkhole
+After=dns-bind.service
+
+[Container]
+ContainerName=pihole
+Pod=dns.pod
+Image=docker.io/pihole/pihole:latest
+LogDriver=journald
+AutoUpdate=registry
+
+# Explicit capabilities for pihole-FTL v6
+AddCapability=CAP_NET_BIND_SERVICE CAP_SETFCAP CAP_CHOWN CAP_SETUID CAP_SETGID CAP_SYS_NICE
+
+# Pi-hole v6 environment variables
+Secret=FTLCONF_webserver_api_password,type=env,target=FTLCONF_webserver_api_password
+Environment=TZ=Europe/Berlin
+Environment=FTLCONF_dns_upstreams=127.0.0.1#5053
+Environment=FTLCONF_dns_dnssec=true
+Environment=FTLCONF_dns_listeningMode=ALL
+Environment=PIHOLE_UID=800
+Environment=PIHOLE_GID=800
+
+Volume=/srv/pihole/etc:/etc/pihole:Z
+Volume=/srv/pihole/dnsmasq.d:/etc/dnsmasq.d:Z
+
+HealthCmd=none
+
+[Service]
+Restart=on-failure
