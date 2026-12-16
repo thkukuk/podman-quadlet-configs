@@ -1,0 +1,11 @@
+[Unit]
+Description=MQTT Pod
+
+[Pod]
+PodName=mqtt
+Label=app=mqtt
+PublishPort=1883:1883
+PublishPort=8883:8883
+
+[Install]
+WantedBy=multi-user.target default.target

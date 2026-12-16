@@ -1,0 +1,17 @@
+[Unit]
+Description=MQTT Broker (Mosquitto)
+
+[Container]
+ContainerName=mqtt-broker
+Pod=mqtt.pod
+Image=docker.io/library/eclipse-mosquitto:latest
+AutoUpdate=registry
+LogDriver=journald
+
+Volume=/srv/mosquitto/config:/mosquitto/config
+Volume=/srv/mosquitto/data:/mosquitto/data
+Volume=/srv/mosquitto/log:/mosquitto/log
+Volume=/srv/certbot/etc:/mosquitto/certs
+
+[Service]
+Restart=on-failure

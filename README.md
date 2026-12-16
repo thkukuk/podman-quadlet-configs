@@ -12,3 +12,19 @@ The configuration files in this directory should be copied to
 
 This pod starts two containers, PiHole to block advertising and named as
 backend to resolve hosts in the local network.
+
+## mqtt
+
+This pod starts a MQTT broker and several tools to collect data from
+devices sending their data via MQTT, like Shellies and Sonoff Zigbee.
+Additional, there are "timer" and "actions" container to send MQTT
+messages at a specified time and react on MQTT messages.
+
+## wireguard
+
+A wireguard server
+
+## zigbee2mqtt
+
+A zigbee to MQTT bridge. This requires the mqtt-broker running from the
+mqtt.pod.

@@ -1,0 +1,19 @@
+[Unit]
+Description=Zigbee2MQTT Service
+After=network-online.target mqtt-broker.service
+Wants=network-online.target
+Requires=mqtt-broker.service
+
+[Container]
+Image=docker.io/koenkk/zigbee2mqtt:latest
+ContainerName=zigbee2mqtt
+PublishPort=8081:8081
+Volume=/srv/zigbee2mqtt/data:/app/data:Z
+Volume=/run/udev:/run/udev:ro
+AddDevice=/dev/ttyACM0
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target default.target

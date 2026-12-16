@@ -1,0 +1,21 @@
+[Unit]
+Description=MQTT Timer
+After=mqtt-broker.service
+Requires=mqtt-broker.service
+
+[Container]
+ContainerName=mqtt-timer
+Pod=mqtt.pod
+Image=registry.opensuse.org/home/kukuk/containerfile/mqtt-timer:latest
+AutoUpdate=registry
+LogDriver=journald
+
+#Environment=LOGLEVEL=debug
+Environment=TZ=Europe/Berlin
+Secret=mqtt_user,type=env,target=MQTT_USER
+Secret=mqtt_password,type=env,target=MQTT_PASSWORD
+
+Volume=/srv/mqtt/mqtt-timer.yaml:/config/mqtt-timer.yml
+
+[Service]
+Restart=on-failure

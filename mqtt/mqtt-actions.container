@@ -1,0 +1,19 @@
+[Unit]
+Description=MQTT Actions
+After=mqtt-broker.service
+Requires=mqtt-broker.service
+
+[Container]
+ContainerName=mqtt-actions
+Pod=mqtt.pod
+Image=registry.opensuse.org/home/kukuk/containerfile/mqtt-actions:latest
+AutoUpdate=registry
+LogDriver=journald
+
+Secret=mqtt_user,type=env,target=MQTT_USER
+Secret=mqtt_password,type=env,target=MQTT_PASSWORD
+
+Volume=/srv/mqtt/mqtt-actions.yaml:/config.yaml
+
+[Service]
+Restart=on-failure

@@ -1,0 +1,7 @@
+[Unit]
+Description=Dual-Stack MQTT Network
+
+[Network]
+NetworkName=mqtt-net
+Driver=bridge
+IPv6=true
