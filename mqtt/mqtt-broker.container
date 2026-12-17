@@ -11,7 +11,7 @@ LogDriver=journald
 Volume=/srv/mosquitto/config:/mosquitto/config
 Volume=/srv/mosquitto/data:/mosquitto/data
 Volume=/srv/mosquitto/log:/mosquitto/log
-Volume=/srv/certbot/etc:/mosquitto/certs
+Volume=/srv/mosquitto/certs:/mosquitto/certs
 
 [Service]
 Restart=on-failure
