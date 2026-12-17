@@ -2,7 +2,7 @@
 Description=BIND Recursive/Authoritative DNS Server
 
 [Container]
-ContainerName=bind
+ContainerName=dns-bind
 Pod=dns.pod
 Image=registry.opensuse.org/opensuse/bind:latest
 LogDriver=journald
