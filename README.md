@@ -8,6 +8,11 @@ The configuration files in this directory should be copied to
 * *dns-redirect.conf* - Redirects aardvark-dns port 53 to avoid conflict with PiHole
 * *journald.conf* - Tell podman to use journald for logging
 
+## certbot-renew
+
+This directory runs certbot to renew certificates daily with a
+systemd.timer.
+
 ## dns-pihole
 
 This pod starts two containers, PiHole to block advertising and named as

@@ -1,0 +1,28 @@
+[Unit]
+Description=Renew certificates with certbot container
+Documentation=https://eff-certbot.readthedocs.io/en/stable/install.html#running-with-docker
+After=network-online.target local-fs.target firewalld.service
+Wants=network-online.target
+
+[Container]
+ContainerName=certbot-renew
+Image=docker.io/certbot/certbot:latest
+Exec=renew --standalone
+LogDriver=journald
+Pull=newer
+
+# Volumes
+Volume=/srv/certbot/etc:/etc/letsencrypt:z
+Volume=/srv/certbot/var:/var/lib/letsencrypt:Z
+Volume=/srv/certbot/log:/var/log/letsencrypt:Z
+
+# Port for certbot webserver
+#PublishPort=80:80
+# Since Port 80 is already used by the official webserver:
+PublishPort=81:80
+
+[Service]
+ExecStartPre=-/usr/bin/mkdir -p /srv/certbot/etc /srv/certbot/var /srv/certbot/log
+ExecStopPost=/usr/libexec/certbot-distribute-certs.sh
+# If there is a failure, the timer will start it later again
+#Restart=on-failure
