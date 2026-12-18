@@ -1,0 +1,24 @@
+[Unit]
+Description=Fetch and write Metrics from Fritzbox to InfluxDB
+After=network-online.target local-fs.target firewalld.service influxdb2.service
+Wants=network-online.target
+Requires=influxdb2.service
+StartLimitBurst=20
+StartLimitIntervalSec=350
+
+[Container]
+ContainerName=fritzinfluxdb
+Image=docker.io/bbricardo/fritzinfluxdb
+AutoUpdate=registry
+LogDriver=journald
+
+Secret=fritzinfluxdb_token,type=env,target=INFLUXDB_TOKEN
+
+Volume=/srv/fritzinfluxdb/fritzinfluxdb.ini:/app/fritzinfluxdb.ini:Z
+
+[Service]
+Restart=on-failure
+RestartSec=15s
+
+[Install]
+WantedBy=multi-user.target default.target

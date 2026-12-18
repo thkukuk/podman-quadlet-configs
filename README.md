@@ -18,6 +18,11 @@ systemd.timer.
 This pod starts two containers, PiHole to block advertising and named as
 backend to resolve hosts in the local network.
 
+## fritzinfluxdb
+
+Container running fritzinfluxdb, which reads the status from a FrithBox and
+writes the result into InfluxDB.
+
 ## influxdb2
 
 The InfluxDB v2 as container
