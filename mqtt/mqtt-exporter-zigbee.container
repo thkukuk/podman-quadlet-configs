@@ -1,7 +1,9 @@
 [Unit]
 Description=MQTT Exporter (Zigbee)
-After=mqtt-broker.service
-Requires=mqtt-broker.service
+After=mqtt-broker.service influxdb2.service
+Requires=mqtt-broker.service influxdb2.service
+StartLimitBurst=20
+StartLimitIntervalSec=350
 
 [Container]
 ContainerName=mqtt-exporter-zigbee
@@ -18,3 +20,4 @@ Volume=/srv/mqtt/mqtt-exporter-zigbee.yaml:/config.yaml
 
 [Service]
 Restart=on-failure
+RestartSec=15s
