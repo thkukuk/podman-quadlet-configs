@@ -5,8 +5,8 @@
 The configuration files in this directory should be copied to
 `/etc/containers/containers.conf.d`
 
-* *dns-redirect.conf* - Redirects aardvark-dns port 53 to avoid conflict with PiHole
-* *journald.conf* - Tell podman to use journald for logging
+* **dns-redirect.conf** - Redirects aardvark-dns port 53 to avoid conflict with PiHole
+* **journald.conf** - Tell podman to use journald for logging
 
 ## certbot-renew
 

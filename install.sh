@@ -2,10 +2,10 @@
 #
 # Install the podman quadlet configurations.
 #
-# Usage: [DISTDIR=/path/to/root] ./install.sh
+# Usage: [DESTDIR=/path/to/root] ./install.sh
 #
-# - containers.conf.d/*        -> /etc/containers/containers.conf.d
-# - <dir>/*                    -> /etc/containers/systemd
+# - containers.conf.d/*        -> /usr/share/containers/containers.conf.d
+# - <dir>/*                    -> /usr/share/containers/systemd
 # - <dir>/default/*            -> /etc/default
 # - <dir>/libexec/*            -> /usr/libexec
 # - <dir>/systemd/*            -> /usr/lib/systemd/system
@@ -14,9 +14,9 @@
 
 set -euo pipefail
 
-DISTDIR="${DISTDIR:-}"
+DESTDIR="${DESTDIR:-}"
 # Strip trailing slash to avoid double slashes in paths
-DISTDIR="${DISTDIR%/}"
+DESTDIR="${DESTDIR%/}"
 
 SRCDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -28,10 +28,10 @@ install_files() {
 
     [ $# -eq 0 ] && return 0
 
-    install -d -m 0755 "${DISTDIR}${dest}"
+    install -d -m 0755 "${DESTDIR}${dest}"
     for f in "$@"; do
-        echo "Installing ${f#"${SRCDIR}"/} -> ${DISTDIR}${dest}/"
-        install -m "$mode" "$f" "${DISTDIR}${dest}/"
+        echo "Installing ${f#"${SRCDIR}"/} -> ${DESTDIR}${dest}/"
+        install -m "$mode" "$f" "${DESTDIR}${dest}/"
     done
 }
 
@@ -56,7 +56,7 @@ install_dir() {
 shopt -s nullglob
 
 # containers.conf.d
-install_dir 0644 /etc/containers/containers.conf.d "${SRCDIR}/containers.conf.d"
+install_dir 0644 /usr/share/containers/containers.conf.d "${SRCDIR}/containers.conf.d"
 
 # All other directories
 for dir in "${SRCDIR}"/*/; do
@@ -72,7 +72,7 @@ for dir in "${SRCDIR}"/*/; do
         [ "$(basename "$f")" = "podman_create_secrets.sh" ] && continue
         files+=("$f")
     done
-    install_files 0644 /etc/containers/systemd "${files[@]}"
+    install_files 0644 /usr/share/containers/systemd "${files[@]}"
 
     # Subdirectories
     for sub in "$dir"/*/; do
