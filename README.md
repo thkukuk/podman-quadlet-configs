@@ -18,6 +18,10 @@ systemd.timer.
 This pod starts two containers, PiHole to block advertising and named as
 backend to resolve hosts in the local network.
 
+## influxdb2
+
+The InfluxDB v2 as container
+
 ## mqtt
 
 This pod starts a MQTT broker and several tools to collect data from

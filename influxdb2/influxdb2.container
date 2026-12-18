@@ -1,0 +1,19 @@
+[Unit]
+Description=InfluxDB v2 database container
+After=local-fs.target
+
+[Container]
+ContainerName=influxdb2
+Image=docker.io/influxdb:2
+AutoUpdate=registry
+LogDriver=journald
+
+PublishPort=8086:8086
+Volume=/srv/influxdb2/data:/var/lib/influxdb2:Z
+Volume=/srv/influxdb2/etc:/etc/influxdb2:Z
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target default.target
