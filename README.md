@@ -30,6 +30,11 @@ messages at a specified time and react on MQTT messages.
 This pod starts the OpenLDAP server and additional ldap-ui on
 localhost port 5000.
 
+## prom_metrics2influxdb
+
+This container collects prometheus metrics and stores them in an
+InfluxDB database.
+
 ## wireguard
 
 A wireguard server
