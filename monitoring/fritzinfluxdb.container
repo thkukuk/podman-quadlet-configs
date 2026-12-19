@@ -7,6 +7,7 @@ StartLimitIntervalSec=350
 
 [Container]
 ContainerName=%N
+Pod=monitoring.pod
 Image=docker.io/bbricardo/fritzinfluxdb
 AutoUpdate=registry
 LogDriver=journald
@@ -17,6 +18,3 @@ Volume=/srv/fritzinfluxdb/fritzinfluxdb.ini:/app/fritzinfluxdb.ini:Z
 [Service]
 Restart=on-failure
 RestartSec=15s
-
-[Install]
-WantedBy=multi-user.target default.target

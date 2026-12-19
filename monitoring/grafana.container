@@ -1,0 +1,16 @@
+[Unit]
+Description=Grafana container
+After=network-online.target influxdb2.service
+Requires=influxdb2.service
+Wants=network-online.target
+
+[Container]
+ContainerName=%N
+Pod=monitoring.pod
+Image=docker.io/grafana/grafana:latest
+AutoUpdate=registry
+LogDriver=journald
+Volume=/srv/grafana/data:/var/lib/grafana:Z
+
+[Service]
+Restart=on-failure

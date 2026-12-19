@@ -22,14 +22,14 @@ systemd.timer.
 This pod starts two containers, PiHole to block advertising and named as
 backend to resolve hosts in the local network.
 
-## fritzinfluxdb
-
-Container running fritzinfluxdb, which reads the status from a FrithBox and
-writes the result into InfluxDB.
-
 ## influxdb2
 
-The InfluxDB v2 as container
+The InfluxDB v2 as container.
+
+## monitoring
+
+This directory contains several containers collecting metrics and grafana
+to show them.
 
 ## mqtt
 
@@ -43,16 +43,6 @@ messages at a specified time and react on MQTT messages.
 This pod starts the OpenLDAP server and additional ldap-ui on
 localhost port 5000.
 
-## prom_metrics2influxdb
-
-This container collects prometheus metrics and stores them in an
-InfluxDB database.
-
 ## wireguard
 
-A wireguard server
-
-## zigbee2mqtt
-
-A zigbee to MQTT bridge. This requires the mqtt-broker running from the
-mqtt.pod.
+A wireguard server.

@@ -1,0 +1,21 @@
+[Unit]
+Description=Fetch and write Metrics from Daikin AC to InfluxDB
+After=network-online.target local-fs.target firewalld.service
+After=influxdb2.service
+Wants=network-online.target
+Wants=influxdb2.service
+StartLimitBurst=20
+StartLimitIntervalSec=350
+
+[Container]
+ContainerName=%N
+Pod=monitoring.pod
+Image=registry.opensuse.org/home/kukuk/containerfile/daikin-ac-influxdb:latest
+AutoUpdate=registry
+LogDriver=journald
+Secret=daikin_ac_influxdb_token,type=env,target=INFLUXDB_TOKEN
+Volume=/srv/daikin-ac-influxdb/config.yaml:/config.yaml:Z
+
+[Service]
+Restart=on-failure
+RestartSec=15s

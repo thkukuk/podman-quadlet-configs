@@ -9,16 +9,13 @@ StartLimitIntervalSec=350
 
 [Container]
 ContainerName=%N
+Pod=monitoring.pod
 Image=registry.opensuse.org/home/kukuk/containerfile/prom_metrics2influxdb:latest
 AutoUpdate=registry
 LogDriver=journald
-Network=ipv6.network
 Secret=prom_metrics2influxdb_token,type=env,target=INFLUXDB_TOKEN
 Volume=/srv/prom_metrics2influxdb/config.yaml:/config.yaml:Z
 
 [Service]
 Restart=on-failure
 RestartSec=15s
-
-[Install]
-WantedBy=multi-user.target default.target
