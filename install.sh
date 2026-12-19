@@ -8,6 +8,7 @@
 # - <dir>/*                    -> /usr/share/containers/systemd
 # - <dir>/default/*            -> /etc/default
 # - <dir>/libexec/*            -> /usr/libexec
+# - <dir>/system-preset/*      -> /usr/lib/systemd/system-preset
 # - <dir>/systemd/*            -> /usr/lib/systemd/system
 # - <dir>/sysusers.d/*         -> /usr/lib/sysusers.d
 # - <dir>/tmpfiles.d/*         -> /usr/lib/tmpfiles.d
@@ -84,6 +85,9 @@ for dir in "${SRCDIR}"/*/; do
             libexec)
                 install_dir 0755 /usr/libexec "$sub"
                 ;;
+	    system-preset)
+		install_dir 0644 /usr/lib/systemd/system-preset "$sub"
+		;;
             systemd)
                 install_dir 0644 /usr/lib/systemd/system "$sub"
                 ;;
