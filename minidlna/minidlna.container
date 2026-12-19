@@ -1,0 +1,22 @@
+[Unit]
+Description=MiniDLNA server
+Documentation=https://en.opensuse.org/Portal:Container/Image/minidlna
+After=network-online.target
+
+[Container]
+ContainerName=%N
+Image=registry.opensuse.org/opensuse/minidlna:latest
+AutoUpdate=registry
+LogDriver=journald
+Network=host
+#Volume=/srv/minidlna:/media:Z
+Volume=/exports:/media:Z
+Environment=MINIDLNA_MEDIA_DIR=A,/media/mp3
+Environment=MINIDLNA_MEDIA_DIR_1=V,/media/mp4
+Environment="MINIDLNA_FRIENDLY_NAME=%H DNLA Server"
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

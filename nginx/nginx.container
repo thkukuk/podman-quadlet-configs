@@ -1,0 +1,23 @@
+[Unit]
+Description=Nginx Web Server
+After=network-online.target local-fs.target firewalld.service
+Wants=network-online.target
+
+[Container]
+ContainerName=%N
+Image=registry.opensuse.org/opensuse/nginx:latest
+AutoUpdate=registry
+LogDriver=journald
+Network=ipv6.network
+PublishPort=80:80
+PublishPort=443:443
+
+#Volume=/srv/nginx/htdocs:/srv/www/htdocs:z
+#Volume=/srv/nginx/etc:/etc/nginx:Z
+Volume=/exports/photos:/srv/www/htdocs:z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

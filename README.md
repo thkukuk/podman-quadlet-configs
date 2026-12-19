@@ -30,6 +30,14 @@ backend to resolve hosts in the local network.
 
 The InfluxDB v2 as container.
 
+## nginx
+
+Run a nginx container.
+
+## minidlna
+
+Run a MiniDLNA server as container.
+
 ## monitoring
 
 This directory contains several containers collecting metrics and grafana
