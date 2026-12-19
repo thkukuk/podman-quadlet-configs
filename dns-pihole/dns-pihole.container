@@ -6,7 +6,7 @@ Wants=network-online.target local-fs.target firewalld.service
 Wants=dns-bind.service
 
 [Container]
-ContainerName=dns-pihole
+ContainerName=%N
 Pod=dns.pod
 Image=docker.io/pihole/pihole:latest
 LogDriver=journald

@@ -4,7 +4,7 @@ After=openldap.service
 Requires=openldap.service
 
 [Container]
-ContainerName=ldap-ui
+ContainerName=%N
 Pod=openldap.pod
 Image=docker.io/dnknth/ldap-ui:latest
 AutoUpdate=registry

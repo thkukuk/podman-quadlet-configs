@@ -3,11 +3,11 @@ Description=InfluxDB v2 database container
 After=local-fs.target
 
 [Container]
-ContainerName=influxdb2
+ContainerName=%N
 Image=docker.io/influxdb:2
 AutoUpdate=registry
 LogDriver=journald
-
+Network=ipv6.network
 PublishPort=8086:8086
 Volume=/srv/influxdb2/data:/var/lib/influxdb2:Z
 Volume=/srv/influxdb2/etc:/etc/influxdb2:Z

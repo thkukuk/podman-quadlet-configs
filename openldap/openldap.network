@@ -1,7 +1,0 @@
-[Unit]
-Description=Dual-Stack OpenLDAP Network
-
-[Network]
-NetworkName=openldap-net
-Driver=bridge
-IPv6=true

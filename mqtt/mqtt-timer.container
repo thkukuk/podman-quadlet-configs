@@ -6,7 +6,7 @@ Wants=network-online.target
 Wants=mqtt-broker.service
 
 [Container]
-ContainerName=mqtt-timer
+ContainerName=%N
 Pod=mqtt.pod
 Image=registry.opensuse.org/home/kukuk/containerfile/mqtt-timer:latest
 AutoUpdate=registry
@@ -16,7 +16,6 @@ LogDriver=journald
 Environment=TZ=Europe/Berlin
 Secret=mqtt_user,type=env,target=MQTT_USER
 Secret=mqtt_password,type=env,target=MQTT_PASSWORD
-
 Volume=/srv/mqtt/mqtt-timer.yaml:/config/mqtt-timer.yml
 
 [Service]

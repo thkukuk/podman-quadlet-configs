@@ -1,0 +1,11 @@
+[Unit]
+Description=Dual-stack IPv4/IPv6 Podman network
+
+[Network]
+NetworkName=ipv6-net
+IPv6=true
+# Optional: specify subnets if you need deterministic IP ranges
+#Subnet=10.89.1.0/24
+#Gateway=10.89.1.1
+#Subnet=fd00:dead:beef:1::/64
+#Gateway=fd00:dead:beef:1::1

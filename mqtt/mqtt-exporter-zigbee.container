@@ -8,7 +8,7 @@ StartLimitBurst=20
 StartLimitIntervalSec=350
 
 [Container]
-ContainerName=mqtt-exporter-zigbee
+ContainerName=%N
 Pod=mqtt.pod
 Image=registry.opensuse.org/home/kukuk/containerfile/mqtt-exporter:latest
 AutoUpdate=registry
@@ -17,7 +17,6 @@ LogDriver=journald
 Secret=mqtt_user,type=env,target=MQTT_USER
 Secret=mqtt_password,type=env,target=MQTT_PASSWORD
 Secret=mqtt_influxdb_token,type=env,target=INFLUXDB_TOKEN
-
 Volume=/srv/mqtt/mqtt-exporter-zigbee.yaml:/config.yaml
 
 [Service]

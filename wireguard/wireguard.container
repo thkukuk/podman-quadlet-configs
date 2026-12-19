@@ -3,7 +3,7 @@ Description=Wireguard Server Container
 After=local-fs.target
 
 [Container]
-ContainerName=wireguard
+ContainerName=%N
 Image=registry.opensuse.org/home/kukuk/container/wireguard:latest
 LogDriver=journald
 AutoUpdate=registry

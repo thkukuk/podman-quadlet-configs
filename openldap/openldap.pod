@@ -5,12 +5,11 @@ Wants=network-online.target
 
 [Pod]
 PodName=openldap-pod
-Network=openldap.network
+Network=ipv6.network
 
 # OpenLDAP ports
 PublishPort=389:389
 PublishPort=636:636
-
 # Bind ldap-ui to localhost only
 PublishPort=127.0.0.1:5000:5000
 

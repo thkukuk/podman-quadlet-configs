@@ -2,7 +2,7 @@
 Description=openSUSE OpenLDAP container
 
 [Container]
-ContainerName=openldap
+ContainerName=%N
 Pod=openldap.pod
 Image=registry.opensuse.org/opensuse/openldap:latest
 LogDriver=journald

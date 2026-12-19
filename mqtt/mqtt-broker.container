@@ -4,7 +4,7 @@ After=network-online.target local-fs.target firewalld.service
 Wants=network-online.target
 
 [Container]
-ContainerName=mqtt-broker
+ContainerName=%N
 Pod=mqtt.pod
 Image=docker.io/library/eclipse-mosquitto:latest
 AutoUpdate=registry

@@ -5,11 +5,12 @@ After=network-online.target local-fs.target firewalld.service
 Wants=network-online.target
 
 [Container]
-ContainerName=certbot-renew
+ContainerName=%N
 Image=docker.io/certbot/certbot:latest
 Exec=renew --standalone
 LogDriver=journald
 Pull=newer
+Network=ipv6.network
 
 # Volumes
 Volume=/srv/certbot/etc:/etc/letsencrypt:z

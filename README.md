@@ -8,6 +8,10 @@ The configuration files in this directory should be copied to
 * **dns-redirect.conf** - Redirects aardvark-dns port 53 to avoid conflict with PiHole
 * **journald.conf** - Tell podman to use journald for logging
 
+## common
+
+This directory contains common config files like for the IPv6 network.
+
 ## certbot-renew
 
 This directory runs certbot to renew certificates daily with a
