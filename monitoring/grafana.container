@@ -1,6 +1,7 @@
 [Unit]
 Description=Grafana container
-After=network-online.target influxdb2.service
+After=network-online.target
+After=influxdb2.service
 Requires=influxdb2.service
 Wants=network-online.target
 

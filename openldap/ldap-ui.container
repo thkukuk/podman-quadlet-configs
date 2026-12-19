@@ -1,7 +1,7 @@
 [Unit]
 Description=LDAP UI Web Interface
 After=openldap.service
-Requires=openldap.service
+Wants=openldap.service
 
 [Container]
 ContainerName=%N
