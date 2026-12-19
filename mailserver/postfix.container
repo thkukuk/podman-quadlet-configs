@@ -16,7 +16,7 @@ LogDriver=journald
 # Environment variables
 EnvironmentFile=/etc/default/container-postfix
 
-# Volumes (Verify the first four host paths against /usr/etc/default/container-postfix)
+# Volumes
 Volume=/srv/postfix/spool:/var/spool/postfix:Z
 Volume=/srv/postfix/vmail:/var/spool/vmail:z
 Volume=/etc/postfix-secrets:/etc/postfix-secrets:Z
