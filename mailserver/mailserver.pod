@@ -1,0 +1,14 @@
+[Unit]
+Description=Mailserver with postfix, dovecot and roundcube
+After=network-online.target local-fs.target firewalld.service
+Wants=network-online.target
+
+[Pod]
+PodName=mailserver
+Network=mailserver.network
+PublishPort=25:25
+PublishPort=587:587
+PublishPort=465:465
+
+[Install]
+WantedBy=multi-user.target default.target

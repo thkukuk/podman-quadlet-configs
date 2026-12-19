@@ -1,0 +1,28 @@
+[Unit]
+Description=openSUSE postfix container
+Documentation=https://github.com/thkukuk/containers-mailserver/blob/master/postfix/README.md
+After=network-online.target local-fs.target firewalld.service
+After=openldap.service
+Wants=network-online.target
+Wants=openldap.service
+
+[Container]
+ContainerName=%N
+Pod=mailserver.pod
+Image=registry.opensuse.org/home/kukuk/container/opensuse/postfix:latest
+AutoUpdate=registry
+LogDriver=journald
+
+# Environment variables
+EnvironmentFile=/etc/default/container-postfix
+
+# Volumes (Verify the first four host paths against /usr/etc/default/container-postfix)
+Volume=/srv/postfix/spool:/var/spool/postfix:Z
+Volume=/srv/postfix/vmail:/var/spool/vmail:z
+Volume=/etc/postfix-secrets:/etc/postfix-secrets:Z
+Volume=/srv/postfix/certs:/etc/postfix/ssl/certs:z
+#Volume=/srv/postfix/pki:/etc/pki:z
+
+[Service]
+Restart=on-failure
+ExecStartPre=-/usr/bin/mkdir -p /srv/postfix/spool /srv/postfix/vmail /srv/postfix/certs

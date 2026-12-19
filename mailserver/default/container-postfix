@@ -1,0 +1,37 @@
+# Location of the file with the password to authenticate to
+# a mail server.
+SMTP_PASSWORD_FILE=/etc/postfix-secrets/SMTP_PASSWORD
+
+# Disable mailboxes for virtual users by default
+VIRTUAL_MBOX=0
+
+# User/group ID of the user owning the virtual mailboxes
+VMAIL_UID=5000
+
+# Enable submission (port 587)
+ENABLE_SUBMISSION=0
+
+# Enable submissions/smtps (port 465). This requires SMTPD_USE_TLS=1
+ENABLE_SUBMISSIONS=0
+
+# Setup TLS/SSL for "submission" and "submissions".
+SMTPD_USE_TLS=1
+
+# Public certificate 
+SMTPD_TLS_CRT=/etc/postfix/ssl/certs/fullchain.pem
+
+# Private certificate key
+SMTPD_TLS_KEY=/etc/postfix/ssl/certs/privkey.pem
+
+# If the virtual users are provided by LDAP 
+USE_LDAP=0
+LDAP_SERVER_URL=ldap://example.org
+
+# If we use LDAP, use a TLS secured connection
+LDAP_USE_TLS=1
+
+LDAP_BASE_DN=dc=example,dc=org
+
+# Location of the file with the password to authenticate a bind
+# with the bind_dn distinguished name.
+LDAP_BIND_PASSWORD_FILE=/etc/postfix-secrets/LDAP_BIND_PASSWORD

@@ -1,13 +1,19 @@
 #!/bin/sh
 
-if [ -d /srv/mosquitto ]; then
-    mkdir -m 0700 -p /srv/mosquitto/certs
-    cp -RLv /srv/certbot/etc/live/* /srv/mosquitto/certs/
-    chown -R mosquitto:mosquitto /srv/mosquitto/certs/
-fi
+# distribute_certs <service> <owner>
+# Copy the live certificates to /srv/<service>/certs if the service exists
+distribute_certs() {
+    service="$1"
+    owner="$2"
+    dest="/srv/${service}/certs"
 
-if [ -d /srv/openldap ]; then
-    mkdir -m 0700 -p /srv/openldap/certs
-    cp -RLv /srv/certbot/etc/live/* /srv/openldap/certs/
-    chown -R openldap:openldap /srv/openldap/certs/
-fi
+    [ -d "/srv/${service}" ] || return 0
+
+    mkdir -m 0700 -p "${dest}"
+    cp -RLv /srv/certbot/etc/live/* "${dest}/"
+    chown -R "${owner}" "${dest}/"
+}
+
+distribute_certs mosquitto mosquitto:mosquitto
+distribute_certs openldap openldap:openldap
+distribute_certs postfix root:root
