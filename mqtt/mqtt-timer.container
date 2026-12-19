@@ -1,7 +1,9 @@
 [Unit]
 Description=MQTT Timer
+After=network-online.target local-fs.target firewalld.service
 After=mqtt-broker.service
-Requires=mqtt-broker.service
+Wants=network-online.target
+Wants=mqtt-broker.service
 
 [Container]
 ContainerName=mqtt-timer

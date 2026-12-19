@@ -1,5 +1,7 @@
 [Unit]
 Description=BIND Recursive/Authoritative DNS Server
+After=network-online.target local-fs.target firewalld.service
+Wants=network-online.target
 
 [Container]
 ContainerName=dns-bind

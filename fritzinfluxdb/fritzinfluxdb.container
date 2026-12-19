@@ -1,8 +1,7 @@
 [Unit]
 Description=Fetch and write Metrics from Fritzbox to InfluxDB
 After=network-online.target local-fs.target firewalld.service influxdb2.service
-Wants=network-online.target
-Requires=influxdb2.service
+Wants=network-online.targetinfluxdb2.service
 StartLimitBurst=20
 StartLimitIntervalSec=350
 

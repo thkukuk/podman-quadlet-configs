@@ -1,6 +1,9 @@
 [Unit]
 Description=Pi-hole DNS Sinkhole
+After=network-online.target local-fs.target firewalld.service
 After=dns-bind.service
+Wants=network-online.target local-fs.target firewalld.service
+Wants=dns-bind.service
 
 [Container]
 ContainerName=dns-pihole

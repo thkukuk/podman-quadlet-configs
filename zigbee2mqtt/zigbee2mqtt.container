@@ -1,8 +1,9 @@
 [Unit]
 Description=Zigbee2MQTT Service
-After=network-online.target mqtt-broker.service
+After=network-online.target local-fs.target firewalld.service
+After=mqtt-broker.service
 Wants=network-online.target
-Requires=mqtt-broker.service
+Wants=mqtt-broker.service
 
 [Container]
 Image=docker.io/koenkk/zigbee2mqtt:latest

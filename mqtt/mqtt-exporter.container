@@ -1,7 +1,9 @@
 [Unit]
 Description=MQTT Exporter
+After=network-online.target local-fs.target firewalld.service
 After=mqtt-broker.service influxdb2.service
-Requires=mqtt-broker.service influxdb2.service
+Wants=network-online.target
+Wants=mqtt-broker.service influxdb2.service
 StartLimitBurst=20
 StartLimitIntervalSec=350
 

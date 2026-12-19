@@ -1,5 +1,7 @@
 [Unit]
 Description=MQTT Broker (Mosquitto)
+After=network-online.target local-fs.target firewalld.service
+Wants=network-online.target
 
 [Container]
 ContainerName=mqtt-broker

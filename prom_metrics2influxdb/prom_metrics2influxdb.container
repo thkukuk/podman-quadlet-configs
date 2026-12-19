@@ -1,8 +1,9 @@
 [Unit]
 Description=Fetch and write Prometheus Metrics to InfluxDB
-After=network-online.target local-fs.target firewalld.service influxdb2.service
+After=network-online.target local-fs.target firewalld.service
+After=influxdb2.service
 Wants=network-online.target
-Requires=influxdb2.service
+Wants=influxdb2.service
 StartLimitBurst=20
 StartLimitIntervalSec=350
 
