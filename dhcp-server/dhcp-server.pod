@@ -1,0 +1,17 @@
+[Unit]
+Description=openSUSE DHCPv4 and DHCPv6 server pod
+Documentation=https://en.opensuse.org/Portal:Container/Image/dhcp-server
+After=network-online.target local-fs.target firewalld.service
+Wants=network-online.target
+
+[Pod]
+PodName=dhcp-server-pod
+Network=host
+Volume=/srv/dhcp-server:/data:z
+
+[Service]
+ExecStartPre=-/usr/bin/mkdir -p /srv/dhcp-server
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target default.target

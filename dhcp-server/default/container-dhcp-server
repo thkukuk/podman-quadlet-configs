@@ -1,0 +1,2 @@
+# List of interfaces to listen on (eth0 eth1 ... ethN)
+DHCPD_INTERFACES=enp1s0

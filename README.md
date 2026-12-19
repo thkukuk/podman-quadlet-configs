@@ -17,6 +17,10 @@ This directory contains common config files like for the IPv6 network.
 This directory runs certbot to renew certificates daily with a
 systemd.timer.
 
+## dhcp-server
+
+This pod starts two dhcp server: one for IPv4 and one for IPv6.
+
 ## dns-pihole
 
 This pod starts two containers, PiHole to block advertising and named as

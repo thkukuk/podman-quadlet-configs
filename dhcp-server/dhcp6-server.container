@@ -1,0 +1,16 @@
+[Unit]
+Description=openSUSE dhcp6 server container
+Documentation=https://en.opensuse.org/Portal:Container/Image/dhcp-server
+
+[Container]
+ContainerName=%N
+Pod=dhcp-server.pod
+Image=registry.opensuse.org/opensuse/dhcp-server:latest
+AutoUpdate=registry
+LogDriver=journald
+AddCapability=CAP_NET_RAW
+Environment=DHCPD_IP_PROTOCOL=6
+EnvironmentFile=/etc/default/container-dhcp-server
+
+[Service]
+Restart=on-failure
