@@ -6,6 +6,14 @@ Wants=network-online.target
 [Pod]
 PodName=mailserver
 Network=mailserver.network
+
+# Dovecot
+PublishPort=24:24
+PublishPort=143:143
+PublishPort=993:993
+PublishPort=4190:4190
+
+# Postfix
 PublishPort=25:25
 PublishPort=587:587
 PublishPort=465:465

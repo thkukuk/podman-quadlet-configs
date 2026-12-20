@@ -1,0 +1,21 @@
+# Timezone
+TZ=Europe/Berlin
+
+# Enable usage of vmail user as owner of all files
+USE_VMAIL_USER=0
+
+# Enable LMTP. As this opens the port to the network, this should be
+# protected by a firewall rule.
+ENABLE_LMTP=0
+
+# Allow to upload sieve scripts by users. This opens ports
+# to the network, which should be protected by a firewall rule.
+ENABLE_MANAGESIEVE=0
+
+# Use LDAP for user accounts
+USE_LDAP=0
+LDAP_HOSTS=ldap.example.org
+LDAP_BASE_DN=ou=mail,dc=example,dc=org
+LDAP_BIND_DN=cn=mailAccountReader,ou=Manager,dc=example,dc=org
+DOVECOT_TLS_CRT=/etc/certs/fullchain.pem
+DOVECOT_TLS_KEY=/etc/certs/privkey.pem

@@ -1,9 +1,7 @@
 [Unit]
 Description=openSUSE postfix container
 Documentation=https://github.com/thkukuk/containers-mailserver/blob/master/postfix/README.md
-After=network-online.target local-fs.target firewalld.service
 After=openldap.service
-Wants=network-online.target
 Wants=openldap.service
 
 [Container]

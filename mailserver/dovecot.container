@@ -1,0 +1,30 @@
+[Unit]
+Description=openSUSE dovecot container
+Documentation=https://github.com/thkukuk/containers-mailserver/blob/master/dovecot/README.md
+After=network-online.target local-fs.target firewalld.service
+After=openldap.service
+Wants=network-online.target
+Wants=openldap.service
+
+[Container]
+ContainerName=%N
+Pod=mailserver.pod
+#Image=registry.opensuse.org/opensuse/dovecot:latest
+Image=registry.opensuse.org/home/kukuk/container/opensuse/dovecot:latest
+AutoUpdate=registry
+LogDriver=journald
+
+# Environment variables
+Environment=DOVECOT_TLS_CA_CRT=/etc/ssl/ca-bundle.pem
+EnvironmentFile=/etc/default/container-dovecot
+
+# Volumes
+Volume=/srv/dovecot/vmail:/var/spool/vmail:z
+Volume=/srv/dovecot/certs:/etc/certs:Z
+Volume=/srv/dovecot/secrets:/etc/dovecot-secrets:Z
+
+
+[Service]
+Restart=on-failure
+ExecStartPre=-/usr/bin/mkdir -p /srv/dovecot/vmail /srv/dovecot/certs
+ExecStartPre=-/usr/bin/mkdir -p -m 0700 /srv/dovecot/secrets
