@@ -1,0 +1,21 @@
+[Unit]
+Description=fetchmail container
+Documentation=https://github.com/thkukuk/containers-mailserver/blob/master/fetchmail/README.md
+After=postfix.service
+Wants=postfix.service
+
+[Container]
+ContainerName=%N
+Pod=mailserver.pod
+Image=registry.opensuse.org/opensuse/fetchmail:latest
+AutoUpdate=registry
+LogDriver=journald
+
+# Environment variables
+EnvironmentFile=/etc/default/container-fetchmail
+
+# Volumes
+Volume=/srv/fetchmail/fetchmailrc:/etc/fetchmailrc:Z
+
+[Service]
+Restart=on-failure
