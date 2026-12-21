@@ -18,7 +18,7 @@ PublishPort=443:443
 
 [Service]
 Restart=on-failure
-ExecStartPre=-/usr/bin/mkdir -p /src/mws/etc /srv/mws/htdocs /srv/mws/certs
+ExecStartPre=-/usr/bin/mkdir -p /srv/mws/etc /srv/mws/htdocs /srv/mws/certs
 
 [Install]
 WantedBy=multi-user.target default.target
