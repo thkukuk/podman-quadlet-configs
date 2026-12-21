@@ -1,0 +1,25 @@
+[Unit]
+Description=roundcube container
+After=network-online.target local-fs.target firewalld.service
+Wants=network-online.target
+
+[Container]
+ContainerName=%N
+Pod=mailserver.pod
+Image=docker.io/roundcube/roundcubemail:latest
+AutoUpdate=registry
+LogDriver=journald
+
+# Environment variables
+Environment=ROUNDCUBEMAIL_DEFAULT_HOST=tls://localhost
+Environment=ROUNDCUBEMAIL_SMTP_SERVER=ssl://localhost
+Environment=ROUNDCUBEMAIL_SMTP_PORT=465
+EnvironmentFile=/etc/default/container-roundcube
+
+# Volumes
+Volume=/srv/roundcube/db:/var/roundcube/db:Z
+Volume=/srv/roundcube/config.inc.php:/var/www/html/config/config.inc.php:Z
+
+[Service]
+Restart=on-failure
+ExecStartPre=-/usr/bin/mkdir -p /srv/roundcube/db

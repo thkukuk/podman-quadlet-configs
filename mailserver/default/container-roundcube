@@ -1,0 +1,4 @@
+# Roundcube configuration
+ROUNDCUBEMAIL_PLUGINS=archive,zipdownload,newmail_notifier
+# Set subpath for reverse proxy
+#ROUNDCUBEMAIL_REQUEST_PATH=/roundcube/

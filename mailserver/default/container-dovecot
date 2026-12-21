@@ -4,8 +4,8 @@ TZ=Europe/Berlin
 # Enable usage of vmail user as owner of all files
 USE_VMAIL_USER=0
 
-# Enable LMTP. As this opens the port to the network, this should be
-# protected by a firewall rule.
+# Enable LMTP. As this can open the port 24 to the network,
+# this should be protected by a firewall rule.
 ENABLE_LMTP=0
 
 # Allow to upload sieve scripts by users. This opens ports

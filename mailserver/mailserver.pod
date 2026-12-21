@@ -8,7 +8,6 @@ PodName=mailserver
 Network=mailserver.network
 
 # Dovecot
-PublishPort=24:24
 PublishPort=143:143
 PublishPort=993:993
 PublishPort=4190:4190
@@ -17,6 +16,9 @@ PublishPort=4190:4190
 PublishPort=25:25
 PublishPort=587:587
 PublishPort=465:465
+
+# Roundcube
+PublishPort=8000:80
 
 [Install]
 WantedBy=multi-user.target default.target
