@@ -1,0 +1,2 @@
+# Additional environment variables for PiHole
+#FTLCONF_webserver_paths_prefix=/pihole

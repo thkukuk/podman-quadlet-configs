@@ -23,6 +23,7 @@ Environment=FTLCONF_dns_dnssec=false
 Environment=FTLCONF_dns_listeningMode=ALL
 Environment=PIHOLE_UID=800
 Environment=PIHOLE_GID=800
+EnvironmentFile=/etc/default/container-dns-pihole
 
 Volume=/srv/pihole/etc:/etc/pihole:Z
 Volume=/srv/pihole/dnsmasq.d:/etc/dnsmasq.d:Z
