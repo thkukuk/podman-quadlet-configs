@@ -12,6 +12,7 @@ Image=docker.io/grafana/grafana:latest
 AutoUpdate=registry
 LogDriver=journald
 Volume=/srv/grafana/data:/var/lib/grafana:Z
+EnvironmentFile=/etc/default/container-grafana
 
 [Service]
 Restart=on-failure
