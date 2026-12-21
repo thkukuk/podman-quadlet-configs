@@ -11,7 +11,7 @@ AutoUpdate=registry
 
 Volume=/srv/mws/etc:/etc/mws:Z
 Volume=/srv/mws/htdocs:/srv/www/htdocs:Z
-Volume=/srv/mws/certs:/etc/certs:z
+Volume=/srv/mws/certs:/etc/certs:Z
 
 PublishPort=80:80
 PublishPort=443:443

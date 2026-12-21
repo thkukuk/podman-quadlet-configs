@@ -12,7 +12,7 @@ AutoUpdate=registry
 Volume=/srv/openldap/db:/var/lib/ldap:Z
 Volume=/srv/openldap/slapd.d:/etc/openldap/slapd.d:Z
 Volume=/etc/openldap-secrets:/etc/openldap-secrets:Z
-Volume=/srv/openldap/certs:/etc/openldap/certs:z
+Volume=/srv/openldap/certs:/etc/openldap/certs:Z
 
 # Container environment variables
 Environment=LDAP_UID=801

@@ -18,8 +18,7 @@ EnvironmentFile=/etc/default/container-postfix
 Volume=/srv/postfix/spool:/var/spool/postfix:Z
 Volume=/srv/postfix/vmail:/var/spool/vmail:z
 Volume=/etc/postfix-secrets:/etc/postfix-secrets:Z
-Volume=/srv/postfix/certs:/etc/postfix/ssl/certs:z
-#Volume=/srv/postfix/pki:/etc/pki:z
+Volume=/srv/postfix/certs:/etc/postfix/ssl/certs:Z
 
 [Service]
 Restart=on-failure
