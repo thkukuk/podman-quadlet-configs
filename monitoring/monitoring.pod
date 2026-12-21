@@ -4,10 +4,7 @@ Description=Monitoring Pod (with grafana)
 [Pod]
 PodName=monitoring
 Network=ipv6.network
-
-# Publish port 3000 on IPv4 and IPv6
-PublishPort=172.17.0.1:3000:3000
-PublishPort=[fd21:4d9a:50d0:b2ba:172:17:0:1]:3000:3000
+PublishPort=3000:3000
 
 [Install]
 WantedBy=multi-user.target default.target

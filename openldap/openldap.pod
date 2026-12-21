@@ -10,8 +10,8 @@ Network=ipv6.network
 # OpenLDAP ports
 PublishPort=389:389
 PublishPort=636:636
-# Bind ldap-ui to localhost only
-PublishPort=127.0.0.1:5000:5000
+# ldap-ui frontend
+PublishPort=5000:5000
 
 [Install]
 WantedBy=multi-user.target default.target
