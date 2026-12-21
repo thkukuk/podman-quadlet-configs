@@ -18,3 +18,4 @@ distribute_certs mosquitto mosquitto:mosquitto
 distribute_certs openldap openldap:openldap
 distribute_certs postfix root:root
 distribute_certs dovecot root:root
+distribute_certs mws root:root

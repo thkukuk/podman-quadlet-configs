@@ -1,0 +1,25 @@
+[Unit]
+Description=Mini-Webserver (mws) Container
+After=network-online.target local-fs.target firewalld.service
+Wants=network-online.target
+
+[Container]
+ContainerName=mws
+Image=registry.opensuse.org/home/kukuk/containerfile/mws:latest
+LogDriver=journald
+AutoUpdate=registry
+
+Volume=/srv/mws/etc:/etc/mws:Z
+Volume=/srv/mws/htdocs:/srv/www/htdocs:Z
+Volume=/srv/mws/certs:/etc/certs:z
+
+PublishPort=80:80
+PublishPort=443:443
+
+[Service]
+Restart=on-failure
+ExecStartPre=-/usr/bin/mkdir -p /src/mws/etc /srv/mws/htdocs /srv/mws/certs
+
+[Install]
+WantedBy=multi-user.target default.target
+

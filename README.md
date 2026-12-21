@@ -50,6 +50,10 @@ devices sending their data via MQTT, like Shellies and Sonoff Zigbee.
 Additional, there are "timer" and "actions" container to send MQTT
 messages at a specified time and react on MQTT messages.
 
+## mws
+
+Run a container with Mini Web Server (mws) acting as reverse proxy.
+
 ## openldap
 
 This pod starts the OpenLDAP server and additional ldap-ui on
