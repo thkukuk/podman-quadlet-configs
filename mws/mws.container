@@ -8,6 +8,8 @@ ContainerName=mws
 Image=registry.opensuse.org/home/kukuk/containerfile/mws:latest
 LogDriver=journald
 AutoUpdate=registry
+Network=ipv6.network
+Network=proxy.network
 
 Volume=/srv/mws/etc:/etc/mws:Z
 Volume=/srv/mws/htdocs:/srv/www/htdocs:Z

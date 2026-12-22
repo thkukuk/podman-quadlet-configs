@@ -1,0 +1,13 @@
+[Unit]
+Description=Internal network between the reverse proxy and the web services
+
+[Network]
+NetworkName=proxy-net
+Driver=bridge
+# No routing/NAT to the outside, only container <-> container traffic
+Internal=true
+IPv6=true
+Subnet=10.89.80.0/24
+Gateway=10.89.80.1
+Subnet=fd89:80::/64
+Gateway=fd89:80::1

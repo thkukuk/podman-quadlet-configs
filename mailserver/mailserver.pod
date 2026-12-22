@@ -6,6 +6,8 @@ Wants=network-online.target
 [Pod]
 PodName=mailserver
 Network=mailserver.network
+# Roundcube (80) for the reverse proxy
+Network=proxy.network
 
 # Dovecot
 PublishPort=143:143
@@ -16,9 +18,6 @@ PublishPort=4190:4190
 PublishPort=25:25
 PublishPort=587:587
 PublishPort=465:465
-
-# Roundcube
-PublishPort=8000:80
 
 [Install]
 WantedBy=multi-user.target default.target

@@ -6,12 +6,12 @@ Wants=network-online.target
 [Pod]
 PodName=openldap-pod
 Network=ipv6.network
+# ldap-ui (5000) for the reverse proxy
+Network=proxy.network
 
 # OpenLDAP ports
 PublishPort=389:389
 PublishPort=636:636
-# ldap-ui frontend
-PublishPort=5000:5000
 
 [Install]
 WantedBy=multi-user.target default.target

@@ -4,11 +4,11 @@ Description=MQTT Pod
 [Pod]
 PodName=mqtt
 Network=ipv6.network
+# zigbee2mqtt (8081) for the reverse proxy
+Network=proxy.network
 
 PublishPort=1883:1883
 PublishPort=8883:8883
-# zigbee2mqtt
-PublishPort=8081:8081
 
 [Install]
 WantedBy=multi-user.target default.target

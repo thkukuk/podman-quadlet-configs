@@ -5,11 +5,11 @@ Description=DNS Pod (Pi-hole and BIND)
 PodName=dns
 HostName=dns
 Network=dns.network
+# Pi-hole web interface (80/443) for the reverse proxy
+Network=proxy.network
 
 PublishPort=53:53/udp
 PublishPort=53:53/tcp
-PublishPort=7080:80
-PublishPort=7443:443
 
 PodmanArgs=--sysctl=net.ipv4.ip_unprivileged_port_start=0
 
