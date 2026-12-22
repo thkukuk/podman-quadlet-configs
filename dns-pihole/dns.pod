@@ -2,8 +2,8 @@
 Description=DNS Pod (Pi-hole and BIND)
 
 [Pod]
-PodName=dns
-HostName=dns
+PodName=dns-pod
+HostName=dns-pod
 Network=dns.network
 # Pi-hole web interface (80/443) for the reverse proxy
 Network=proxy.network

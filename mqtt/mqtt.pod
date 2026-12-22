@@ -2,7 +2,7 @@
 Description=MQTT Pod
 
 [Pod]
-PodName=mqtt
+PodName=mqtt-pod
 Network=ipv6.network
 # zigbee2mqtt (8081) for the reverse proxy
 Network=proxy.network
