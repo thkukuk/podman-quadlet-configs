@@ -19,3 +19,4 @@ distribute_certs openldap openldap:openldap
 distribute_certs postfix root:root
 distribute_certs dovecot root:root
 distribute_certs mws root:root
+distribute_certs daikin-ac-webui root:root

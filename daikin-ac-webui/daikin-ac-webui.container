@@ -1,0 +1,26 @@
+[Unit]
+Description=Daikin AC Web UI Container
+After=network-online.target local-fs.target firewalld.service
+Wants=network-online.target
+
+[Container]
+ContainerName=daikin-ac-webui
+Image=registry.opensuse.org/home/kukuk/containerfile/daikin-ac-webui:latest
+LogDriver=journald
+AutoUpdate=registry
+Network=proxy.network
+
+Volume=/srv/daikin-ac-webui/etc:/etc/daikin-ac-webui:Z
+Volume=/srv/daikin-ac-webui/certs:/etc/certs:Z
+
+# Don't publish the port, done via reverse proxy
+#PublishPort=443:443
+
+[Service]
+Restart=on-failure
+ExecStartPre=-/usr/bin/mkdir -m 0700 -p /srv/daikin-ac-webui/etc
+ExecStartPre=-/usr/bin/mkdir -p /srv/daikin-ac-webui/certs
+
+[Install]
+WantedBy=multi-user.target default.target
+
