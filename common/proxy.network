@@ -5,7 +5,12 @@ Description=Internal network between the reverse proxy and the web services
 NetworkName=proxy-net
 Driver=bridge
 # No routing/NAT to the outside, only container <-> container traffic
-Internal=true
+#Internal=true
+# Not Internal=true: netavark <= 2.1.0 does not create the DNS firewall
+# rules for internal networks with a custom dns_bind_port, so aardvark-dns
+# would be unreachable. Without a default route no traffic to the outside
+# leaves via this network; pods use their own network for that.
+Options=no_default_route=true
 IPv6=true
 Subnet=10.89.80.0/24
 Gateway=10.89.80.1
